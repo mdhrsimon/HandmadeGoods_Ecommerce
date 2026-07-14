@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Results</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #results {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #444;
+    }
+    .no-result {
+      color: #888;
+      font-style: italic;
+    }
+    .product-card {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      width: fit-content;
+    }
+    .product-card img {
+      display: block;
+      max-width: 200px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Search Results</h1>
+  <div id="results"></div>
+
+  <script>
+    const products = [
+      { name: "Pure Hemp Bag", price: "$60", image: "https://i.pinimg.com/originals/fa/95/40/fa954068467951d1c4f15e6285c8fc87.jpg" },
+      { name: "Wall Clock", price: "$80", image: "img/wooden4.webp" },
+      { name: "Pottery Mug", price: "$70", image: "img/mug.webp" },
+      { name: "Artisan Cup", price: "$50", image: "img/artisancup.jpeg" }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("query")?.toLowerCase().trim() || "";
+
+    const resultsElement = document.getElementById("results");
+
+    if (!query) {
+      resultsElement.innerHTML = `<span class="no-result">No search term provided.</span>`;
+    } else {
+      const matched = products.filter(product =>
+        product.name.toLowerCase().includes(query)
+      );
+
+      if (matched.length === 0) {
+        resultsElement.innerHTML = `<p class="no-result">No results found for "<strong>${query}</strong>".</p>`;
+      } else {
+        resultsElement.innerHTML = `<p>Showing results for "<strong>${query}</strong>":</p>`;
+        matched.forEach(product => {
+          resultsElement.innerHTML += `
+            <div class="product-card">
+              <img src="${product.image}" alt="${product.name}">
+              <h3>${product.name}</h3>
+              <p>${product.price}</p>
+            </div>
+          `;
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>

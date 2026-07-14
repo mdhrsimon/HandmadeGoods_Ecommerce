@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handcrafted Goods</title>
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+<body>
+  <script>
+  // Function to get URL query parameters
+  function getQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      name: params.get('name'),
+      price: params.get('price'),
+      image: params.get('image')
+    };
+  }
+
+  // Set product details from query parameters
+  document.addEventListener('DOMContentLoaded', () => {
+    const { name, price, image } = getQueryParams();
+
+    if (name && price && image) {
+      document.getElementById('product-title').innerText = name;
+      document.getElementById('product-price').innerText = `$${price}`;
+      document.getElementById('mainImg').src = image;
+    }
+
+    const addToCartBtn = document.querySelector('.product-actions button');
+    addToCartBtn.addEventListener('click', () => {
+      const quantity = document.querySelector('.product-actions input').value || 1;
+
+      const data = new URLSearchParams();
+      data.append('product_name', name);
+      data.append('product_image', image);
+      data.append('price', price);
+      data.append('quantity', quantity);
+
+      fetch('add_to_cart.php', {
+        method: 'POST',
+        body: data,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        }
+      })
+      .then(response => response.text())
+      .then(result => {
+        if (result.trim() === 'success') {
+          alert('Product added to cart!');
+        } else {
+          alert('Failed to add to cart: ' + result);
+        }
+      })
+      .catch(err => {
+        alert('Error: ' + err.message);
+      });
+    });
+  });
+</script>
+
+
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo">
+        <a href="#"><img src="img/logo2.png" class="logo" alt="Logo"></a>
+      </div>
+      
+      <nav class="nav" id="nav-menu">
+        <a class="active" href="index.php">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="customorder.html">Custom Order</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      
+      <!-- Hamburger menu for mobile -->
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <div class="icons">
+        <input type="text" placeholder="Search..." class="search-box" />
+        
+        <span class="icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        
+        <span class="icon"><i class="fa-solid fa-cart-shopping fa-rotate-by" style="color: #ffffff; --fa-rotate-angle: 000000deg;"></i></span>
+        
+        <span class="icon"><i class="fa-solid fa-user"></i></span>
+      </div>
+      
+    </div>
+  </header>
+  <br><br>
+  
+  <section class="buttons">
+    <div class="shop-controls">
+        <div class="left-controls">
+          <button class="filter-btn">
+              <i class="fa-solid fa-filter"></i> Filter
+            </button>
+            
+          <select class="category-dropdown">
+            <option value="">Category</option>
+            <option value="jewelry">Ceramics</option>
+            <option value="home">Wooden products</option>
+            <option value="textile">Paper&Stationary </option>
+            <option value="textile">Fabrics</option>
+            <option value="textile">Ornaments</option>
+            
+          </select>
+        </div>
+    
+        <div class="right-controls">
+          <select class="sort-dropdown">
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-low-high">Price: Low to High</option>
+            <option value="price-high-low">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+  <section id="prodetails" class="section-m1">
+  <div class="single-pro-image">
+    <img src="img/mug1.webp" alt="Main Mug Image" width="100%" id="mainImg">
+    <div class="small-image-group">
+      <div class="small-img-col">
+        <img src="img/mug2.webp" width="100%" class="small-img" alt="Mug Image 2">
+      </div>
+      <div class="small-img-col">
+        <img src="img/mug3.webp" width="100%" class="small-img" alt="Mug Image 3">
+      </div>
+      <div class="small-img-col">
+        <img src="img/mug4.webp" width="100%" class="small-img" alt="Mug Image 4">
+      </div>
+    </div>
+  </div>
+
+  <div class="single-pro-details">
+    <h6 id="product-category">Category: Ceramics</h6>
+
+    <h4 id="product-title">Artisan Ceramic Mug</h4>
+
+    <p id="product-desc">
+      Experience the charm of traditional craftsmanship with our Artisan Cup, carefully handcrafted by skilled artisans using natural clay and eco-friendly glazes. Each cup is unique, with subtle variations that highlight its handmade nature.
+    </p>
+
+    <h2 id="product-price">$50.00</h2>
+
+    <div class="product-actions">
+      <input type="number" value="1" min="1">
+      <button class="normal">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+    <br>
+
+<!-- Footer Section -->
+<section class="fo">
+  <footer class="footer">
+    <div class="col">
+      <img class="logo" src="">
+      <h4>Contact</h4>
+      <p><strong>Address:</strong> Bhaktapur</p>
+      <p><strong>Phone:</strong> 555-321-4567</p>
+      <p><strong>Email:</strong> hello@craftedtreasures.com</p>
+      <div class="follow">
+        <h4>Follow us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-pinterest"></i>
+          <i class="fab fa-instagram"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <h4>About</h4>
+      <a href="#">About us</a>
+      <a href="#">Delivery Information</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & conditions</a>
+      <a href="#">Contact us</a>
+    </div>
+    <div class="col">
+      <h4>My Account</h4>
+      <a href="#">Sign In</a>
+      <a href="#">View Cart</a>
+      <a href="#">Custom order</a>
+      <a href="#">Track my order</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="col install">
+      <p style="font-size: 16px;"><strong>Secured payment gateways</strong></p>
+      <img src="img/pay.webp" alt="payment gateway">
+    </div>
+  </footer>
+
+  <!-- Move copyright outside footer -->
+  <div class="copyright">
+    <p>@ 2025, Tech2 etc - HTML CSS Ecommerce Template</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

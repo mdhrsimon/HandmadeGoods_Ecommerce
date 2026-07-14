@@ -1,0 +1,216 @@
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+#page-header {
+  background-image: url(img/contact.webp);
+  background-color: #f3e9dc; /* soft handcrafted tone */
+  text-align: center;
+  padding: 60px 20px;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  background-size: cover;
+  background-position: center 55.5%;
+}
+
+#page-header h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#page-header p {
+  font-size: 18px;
+}
+#contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 98px;
+  padding: 40px 20px;
+  background-color: #ffffff; /* white background */
+  color: #5d4037; /* soft dark brown for text */
+}
+
+#contact-details .details {
+  padding: 20px;
+  background-color: #fff; /* white background */
+}
+
+#contact-details .map {
+  flex: 1 1 350px;
+  max-width: 600px;
+}
+#contact-details .details span,#form-detail form{
+  font-size: 12px;
+}
+#contact-details .details h2 ,#form-detail form h2{
+  font-size: 26px;
+  line-height: 35px;
+  padding: 0 0 20px 0; /* Remove top padding */
+  color: #4e342e; /* Dark brown heading */
+}
+
+#contact-details .details h3{
+  font-size: 16px;padding-bottom: 15px;color: #4e342e;
+}
+#contact-details .details li{
+  list-style: none;
+  display: flex;
+  padding: 10px;
+}
+#contact-details .details li i{
+  font-size: 14px;
+  padding-right: 22px;
+   color: #985d04;
+}
+#contact-details .details li p{
+  margin: 0;
+  font-size: 14px;
+}
+#contact-details .map{
+  width: 55%;
+  height: 400px;
+}
+#contact-details .map iframe{
+   width: 100%;
+   height: 100%;
+}
+.form-container {
+  display: flex;
+  justify-content: flex-start; /* align everything to the left */
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding: 60px 60px 60px 160px; /* extra left padding */
+}
+
+/* Expanded form width and adjusted spacing */
+#form-detail form {
+  flex: 1;
+  min-width: 400px;
+  max-width: 820px; /* wider than before */
+  background-color: #ffffff;
+  padding: 40px 40px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  margin-left: -20px; /* shift slightly to the left */
+}
+
+
+    #form-detail form label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #4e342e;
+      font-family: 'Segoe UI', sans-serif;
+      display: block;
+    }
+
+    #form-detail form input,
+    #form-detail form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      outline: none;
+      margin-bottom: 20px;
+      border: 1px solid #e1e1e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    button.normal {
+      background-color: #cc7d06;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      min-width: 100px;
+      height: 48px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: 'Segoe UI', sans-serif;
+      cursor: pointer;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    button.normal:hover {
+      background-color: #7a4503;
+      transform: translateY(-2px);
+    }
+
+    button.normal:focus {
+      outline: 2px solid #ffcc80;
+      outline-offset: 2px;
+    }
+
+#form-details .people div{
+  padding-bottom: 25px;
+  display: flex;
+  align-items: self-start;
+}
+#form-details .people div img{
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+#form-details .people div p{
+  margin: 0;
+  font-size: 13px;
+  line-height: 25px;
+}
+#form-details .people div span{
+  display: block;
+  font-size: 16px;
+  font-weight: 600px;
+  color: #7a4503;
+}
+/* Profile Cards Section */
+.profile-cards {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 260px;
+  max-width: 360px;
+}
+
+.profile-card {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  margin-left: -22px;
+}
+
+.profile-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.profile-card span {
+  display: block;
+  font-weight: bold;
+  font-size: 16px;
+  color: #7a4503;
+  margin-bottom: 2px;
+}

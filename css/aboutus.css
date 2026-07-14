@@ -1,0 +1,291 @@
+.section{
+  width: 100%;
+  background-color: rgb(255, 255, 255);
+}
+.section .container{
+  width: 80%;
+  display: block;
+  margin: 0px auto;
+  padding: 50px 0px;
+}
+.container .title{
+  width: 100%;
+  margin-bottom: 50px;
+}
+.container .title h1{
+  text-transform: uppercase;
+  font-size: 35px;
+  color: rgb(138, 59, 2);
+   text-align: center;
+}
+.container .title h1::after{
+  content: "";
+  height: 5px;
+  width: 100px;
+  background-color: rgb(197, 134, 52);
+  border-radius: 25px;
+  display: block;
+  margin: auto;
+}
+.content{
+  float: left;
+  width: 55%;
+}
+.image-section{
+  float: right;
+  width: 40%;
+}
+.image-section img{
+  width: 100%;
+  height: auto;
+}
+.content .article h3{
+  color: black;
+  font-size: 20px;
+}
+.content .article p{
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: justify;
+}
+.content .article .button {
+  margin-top: 20px;
+  text-align: left;
+  width: 100%;      
+}
+
+.content .article .button a{
+  text-decoration: none;
+  padding: 8px 25px;
+  background-color: rgb(235, 150, 37);
+  border-radius: 40px;
+  color: white;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  display: inline-block;
+}
+.container .title::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.content .article .button a:hover{
+  background-color: rgb(160, 69, 3);
+  transition: 1s ease;
+}
+.container .social{
+  width: 100%;
+  clear: both;
+  margin-top: 30px;
+  text-align: center;
+  display: inline-block;
+}
+.container .social i{
+  color: chocolate;
+  font-size: 22px;
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  line-height: 45px;
+  text-align: center;
+  background-color: rgb(240, 201, 174);
+  margin: 0px 5px;
+}
+.container .social i:hover{
+  background-color:  rgb(230, 151, 95);
+   transition: 1s ease;
+   transform: rotate(360deg);
+}
+@media screen and (max-width: 768px){
+  .section .container{
+    width: 80%;
+    display: block;
+    margin: auto;
+  }
+  .content{
+    float: none;
+    width: 100%;
+    display: block;
+    margin: auto;
+  }
+  .image-section{
+    float: none;
+    width: 100%;
+    margin-top: 50px;
+  }
+  .image-section img{
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: auto;
+  }
+  .container .title h1{
+    text-align: center;
+    font-size: 30px;
+  }
+  .container .article .button{
+    text-align: center;
+  }
+  .container .article .button a{
+    padding: 6px 15px;
+    font-size: 16px;
+  }
+  .container .social i{
+    font-size: 19px;
+    height: 35px;
+    width: 35px;
+    line-height: 35px;
+  }
+}
+/* our mission*/
+.mission-vision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.mission, .vision {
+  flex: 1 1 45%;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.mission h3, .vision h3 {
+  font-size: 22px;
+  color: #8a3b02;
+  margin-bottom: 10px;
+}
+
+.mission p, .vision p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .mission-vision {
+    flex-direction: column;
+  }
+
+  .mission, .vision {
+    flex: 1 1 100%;
+  }
+}
+.team-section {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.team-section h2 {
+  font-size: 28px;
+  color: #8a3b02;
+  margin-bottom: 30px;
+}
+
+.team-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.team-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.team-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.team-card h4 {
+  font-size: 18px;
+  color: #333;
+}
+
+.team-card p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .team-members {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.testimonials{
+  background-color: #ffffff;
+}
+/*read more*/
+
+.article.expanded .more-text {
+  display: block;
+   margin-top: 15px;
+}
+
+.read-more-btn {
+  text-decoration: none;
+  padding: 8px 25px;
+  background-color: rgb(235, 150, 37);
+  border-radius: 40px;
+  color: white;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.read-more-btn:hover {
+  background-color: rgb(160, 69, 3);
+  transition: 0.5s ease;
+}
+.more-text {
+  display: none;
+  font-size: 16px;          /* Match your <p> font size */
+  line-height: 1.6;         /* Match your <p> line spacing */
+  font-family: inherit;     /* Inherit font */
+  color: inherit;           /* Inherit text color */
+  text-align: inherit;      /* Inherit alignment */
+}
+.more-text p {
+  font-size: 16px;        /* match your main paragraph size */
+  line-height: 1.5;
+  margin-bottom: 15px;
+  text-align: justify;    /* if your paragraphs are justified */
+}
+.more-text h3 {
+  font-size: 22px;        /* slightly smaller than main h1, adjust if needed */
+  color: rgb(138, 59, 2); /* same as your main title color */
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-transform: none;   /* or uppercase if you want */
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .more-text p {
+    font-size: 14px;
+  }
+  
+  .more-text h3 {
+    font-size: 18px;
+  }
+  
+  .read-more-btn {
+    font-size: 16px;
+    padding: 6px 15px;
+  }
+}

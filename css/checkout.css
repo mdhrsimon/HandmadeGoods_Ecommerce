@@ -1,0 +1,64 @@
+
+        /* Override Bootstrap defaults to match your theme */
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: #7A4A16;
+            border: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            width: 100%;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #6a3e0f;
+        }
+        .checkout-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .checkout-box {
+            flex: 1;
+            min-width: 300px;
+            background: rgb(225, 194, 144);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ab9999;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .summary-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .order-summary strong {
+            font-size: 1.1rem;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+  
